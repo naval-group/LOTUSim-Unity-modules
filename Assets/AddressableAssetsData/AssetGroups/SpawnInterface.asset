@@ -13,22 +13,10 @@ MonoBehaviour:
   m_Name: SpawnInterface
   m_EditorClassIdentifier: 
   m_GroupName: SpawnInterface
-  m_Data:
-    m_SerializedData: []
   m_GUID: be314f4f1b02c251d86d1aeb9f1532d9
   m_SerializeEntries:
-  - m_GUID: 1534544eb72990752a85f0976fee408f
-    m_Address: mine
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 425670d3918d812af8ec3b603d818eab
-    m_Address: lrauv
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 724f31ebea396e5c2a33bd05ff48d483
-    m_Address: fremm
+  - m_GUID: 0009a04132f0b46b6896ede86ea0f518
+    m_Address: commando
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -37,13 +25,28 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bc01b4aff318f784883f71e063fb678c
-    m_Address: wamv
+  - m_GUID: 1534544eb72990752a85f0976fee408f
+    m_Address: mine
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0009a04132f0b46b6896ede86ea0f518
-    m_Address: commando
+  - m_GUID: 1f86d38540005c154b3c3dd7ba05ac8d
+    m_Address: fremm
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 425670d3918d812af8ec3b603d818eab
+    m_Address: lrauv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b82c024dc0d56fd4a85d083e1af1f7c
+    m_Address: wind_turbine
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a5be162c8f30015d2b68d583ac969567
+    m_Address: dtmb
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -57,9 +60,24 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc01b4aff318f784883f71e063fb678c
+    m_Address: wamv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc7740a2d6169342687fb923d3e82ba2
+    m_Address: saga
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e23a68870b533de0082eb7e95a5832c6
+    m_Address: RexROV2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: dff253635c443ea09ac6aabf80e24a23, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: ca8c8274c347b9016ad612d26b5cb200, type: 2}
     - {fileID: 11400000, guid: 484ee0d31d5c7f6b8b4a6714320519d3, type: 2}
+    - {fileID: 11400000, guid: ca8c8274c347b9016ad612d26b5cb200, type: 2}
