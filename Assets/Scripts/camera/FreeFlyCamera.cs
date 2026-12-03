@@ -5,9 +5,17 @@
 
 using UnityEngine;
 
-[RequireComponent(typeof(Camera))]
 public class FreeFlyCamera : MonoBehaviour
 {
+    /// <summary>Which local axis of this object counts as "forward" for movement and mouse look.</summary>
+    public enum ForwardAxis
+    {
+        PositiveZ = 0,
+        PositiveX = 1,
+        NegativeZ = 2,
+        NegativeX = 3,
+    }
+
     #region UI
 
     [Space]
@@ -15,6 +23,10 @@ public class FreeFlyCamera : MonoBehaviour
     [SerializeField]
     [Tooltip("The script is currently active")]
     private bool _active = true;
+
+    [SerializeField]
+    [Tooltip("Local axis of this object treated as forward (W/S, scroll, mouse look). Unity cameras use +Z.")]
+    private ForwardAxis _forwardAxis = ForwardAxis.PositiveZ;
 
     [Space]
 
@@ -25,6 +37,19 @@ public class FreeFlyCamera : MonoBehaviour
     [SerializeField]
     [Tooltip("Sensitivity of mouse rotation")]
     private float _mouseSense = 1.8f;
+
+    [SerializeField]
+    [Tooltip("Invert vertical mouse look (mouse up = look down)")]
+    private bool _invertY = false;
+
+    [SerializeField]
+    [Tooltip("Invert horizontal mouse look (mouse right = turn left)")]
+    private bool _invertX = false;
+
+    [SerializeField]
+    [Range(0f, 89.9f)]
+    [Tooltip("Maximum up/down tilt in degrees. Prevents the view flipping over the top")]
+    private float _maxPitch = 89f;
 
     [Space]
 
@@ -88,6 +113,12 @@ public class FreeFlyCamera : MonoBehaviour
     private Vector3 _initPosition;
     private Vector3 _initRotation;
 
+    // Accumulated look angles (degrees). Tracked explicitly instead of read back from
+    // transform.eulerAngles, which wraps to 0..360 and makes pitch flip past vertical.
+    private float _yaw;
+    private float _pitch;
+    private float _roll;
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
@@ -101,12 +132,46 @@ public class FreeFlyCamera : MonoBehaviour
     {
         _initPosition = transform.position;
         _initRotation = transform.eulerAngles;
+        SyncAnglesFromTransform();
+    }
+
+    // Rotation (about local Y) that maps Unity's +Z onto the chosen forward axis.
+    private Quaternion AxisOffset
+    {
+        get
+        {
+            switch (_forwardAxis)
+            {
+                case ForwardAxis.PositiveX: return Quaternion.Euler(0f, 90f, 0f);
+                case ForwardAxis.NegativeZ: return Quaternion.Euler(0f, 180f, 0f);
+                case ForwardAxis.NegativeX: return Quaternion.Euler(0f, -90f, 0f);
+                default: return Quaternion.identity;
+            }
+        }
+    }
+
+    // Orientation of the "virtual" view: this object's rotation re-based so the chosen axis is +Z.
+    private Quaternion ViewRotation => transform.rotation * AxisOffset;
+
+    private Vector3 ViewForward => ViewRotation * Vector3.forward;
+    private Vector3 ViewRight => ViewRotation * Vector3.right;
+    private Vector3 ViewUp => ViewRotation * Vector3.up;
+
+    private void SyncAnglesFromTransform()
+    {
+        Vector3 e = ViewRotation.eulerAngles;
+        _yaw = e.y;
+        _pitch = Mathf.DeltaAngle(0f, e.x); // 0..360 -> -180..180
+        _roll = e.z;
     }
 
     private void OnEnable()
     {
         if (_active)
             _wantedMode = CursorLockMode.Locked;
+
+        // Another script (e.g. CameraModeSwitcher follow mode) may have moved us while disabled.
+        SyncAnglesFromTransform();
     }
 
     // Apply requested cursor state
@@ -155,7 +220,7 @@ public class FreeFlyCamera : MonoBehaviour
         // Translation
         if (_enableTranslation)
         {
-            transform.Translate(Vector3.forward * Input.mouseScrollDelta.y * Time.deltaTime * _translationSpeed);
+            transform.position += ViewForward * Input.mouseScrollDelta.y * Time.deltaTime * _translationSpeed;
         }
 
         // Movement
@@ -167,23 +232,25 @@ public class FreeFlyCamera : MonoBehaviour
             if (Input.GetKey(_boostSpeed))
                 currentSpeed = _boostedSpeed;
 
+            Vector3 forward = ViewForward, right = ViewRight, up = ViewUp;
+
             if (Input.GetKey(KeyCode.W))
-                deltaPosition += transform.forward;
+                deltaPosition += forward;
 
             if (Input.GetKey(KeyCode.S))
-                deltaPosition -= transform.forward;
+                deltaPosition -= forward;
 
             if (Input.GetKey(KeyCode.A))
-                deltaPosition -= transform.right;
+                deltaPosition -= right;
 
             if (Input.GetKey(KeyCode.D))
-                deltaPosition += transform.right;
+                deltaPosition += right;
 
             if (Input.GetKey(_moveUp))
-                deltaPosition += transform.up;
+                deltaPosition += up;
 
             if (Input.GetKey(_moveDown))
-                deltaPosition -= transform.up;
+                deltaPosition -= up;
 
             // Calc acceleration
             CalculateCurrentIncrease(deltaPosition != Vector3.zero);
@@ -194,18 +261,16 @@ public class FreeFlyCamera : MonoBehaviour
         // Rotation
         if (_enableRotation)
         {
-            // Pitch
-            transform.rotation *= Quaternion.AngleAxis(
-                -Input.GetAxis("Mouse Y") * _mouseSense,
-                Vector3.right
-            );
+            float mouseX = Input.GetAxis("Mouse X") * _mouseSense * (_invertX ? -1f : 1f);
+            float mouseY = Input.GetAxis("Mouse Y") * _mouseSense * (_invertY ? -1f : 1f);
 
-            // Paw
-            transform.rotation = Quaternion.Euler(
-                transform.eulerAngles.x,
-                transform.eulerAngles.y + Input.GetAxis("Mouse X") * _mouseSense,
-                transform.eulerAngles.z
-            );
+            // Yaw around world up, pitch around the object's own right axis.
+            // Mouse up => look up (negative X rotation in Unity).
+            _yaw += mouseX;
+            _pitch = Mathf.Clamp(_pitch - mouseY, -_maxPitch, _maxPitch);
+
+            // Build the view rotation, then undo the axis offset to get this object's rotation.
+            transform.rotation = Quaternion.Euler(_pitch, _yaw, _roll) * Quaternion.Inverse(AxisOffset);
         }
 
         // Return to init position
@@ -213,6 +278,7 @@ public class FreeFlyCamera : MonoBehaviour
         {
             transform.position = _initPosition;
             transform.eulerAngles = _initRotation;
+            SyncAnglesFromTransform();
         }
     }
 }

@@ -200,7 +200,26 @@ MonoBehaviour:
       - rid: 5839441616119791856
       - rid: 5839441616119791857
     m_RuntimeSettings:
-      m_List: []
+      m_List:
+      - rid: 5839441616119791823
+      - rid: 5839441616119791825
+      - rid: 5839441616119791829
+      - rid: 5839441616119791830
+      - rid: 5839441616119791831
+      - rid: 5839441616119791832
+      - rid: 5839441616119791833
+      - rid: 5839441616119791834
+      - rid: 5839441616119791835
+      - rid: 5839441616119791836
+      - rid: 5839441616119791840
+      - rid: 5839441616119791841
+      - rid: 5839441616119791842
+      - rid: 5839441616119791844
+      - rid: 5839441616119791846
+      - rid: 5839441616119791851
+      - rid: 5839441616119791852
+      - rid: 5839441616119791853
+      - rid: 5839441616119791854
   renderingLayerNames:
   - Light Layer default
   - Light Layer 1
@@ -629,7 +648,7 @@ MonoBehaviour:
       type: {class: WaterSystemGlobalSettings, ns: UnityEngine.Rendering.HighDefinition, asm: Unity.RenderPipelines.HighDefinition.Runtime}
       data:
         m_Version: 1
-        m_EnableMaskAndCurrentWaterDecals: 0
+        m_EnableMaskAndCurrentWaterDecals: 1
     - rid: 5839441616119791841
       type: {class: RenderingPathFrameSettings, ns: UnityEngine.Rendering.HighDefinition, asm: Unity.RenderPipelines.HighDefinition.Runtime}
       data:
