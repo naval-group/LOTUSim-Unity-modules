@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5549939673223160139}
   m_Layer: 0
-  m_Name: fremm
+  m_Name: frigate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 724f31ebea396e5c2a33bd05ff48d483, type: 3}
       propertyPath: m_Name
-      value: fremm
+      value: frigate
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
