@@ -6,20 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/Defense/SilentStorm.unity
-    guid: 14e9103e513f8860abe3174bb8fe6853
-  - enabled: 0
     path: Assets/Scenes/Launcher.unity
     guid: 9f267d3b77f8e974883b3aa6a016c69b
-  - enabled: 0
-    path: Assets/Scenes/Defense/SilentStormWithRos.unity
-    guid: 24c137da38c8c502ca83d0bdb792ead2
-  - enabled: 0
-    path: Assets/Scenes/Energy/facet_battery_v2.unity
-    guid: 2bd12037996e57e4bac74a383343e918
-  - enabled: 0
-    path: Assets/Scenes/Energy/facet_VR.unity
-    guid: 8e890bafcc0684c41bb72761c1079322
   - enabled: 0
     path: Assets/Scenes/Defense/defenseScenario.unity
     guid: 4df4f3dc747a9e13ca4c3d1b19427fc2
