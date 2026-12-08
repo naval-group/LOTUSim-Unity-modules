@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Defense/defenseScenario.unity
     guid: 4df4f3dc747a9e13ca4c3d1b19427fc2
   - enabled: 1
-    path: Assets/Scenes/Lotusim/lotusim.unity
+    path: Assets/Scenes/LOTUSim/lotusim.unity
     guid: dce1a59a74c7c55afa0dcad035f7c908
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 750f01d5bb4614457aaae6a15827c284, type: 2}
