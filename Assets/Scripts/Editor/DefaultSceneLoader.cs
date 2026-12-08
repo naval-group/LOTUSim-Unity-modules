@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 [InitializeOnLoad]
 public static class DefaultSceneLoader
 {
-    const string FallbackScene = "Assets/Scenes/Lotusim/lotusim.unity";
+    const string FallbackScene = "Assets/Scenes/LOTUSim/lotusim.unity";
     const string SessionKey = "LOTUSim.DefaultSceneLoader.Done";
 
     static DefaultSceneLoader()
@@ -42,7 +42,12 @@ public static class DefaultSceneLoader
             .Select(s => s.path)
             .FirstOrDefault() ?? FallbackScene;
 
-        if (System.IO.File.Exists(path))
-            EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+        if (string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path, AssetPathToGUIDOptions.OnlyExistingAssets)))
+        {
+            UnityEngine.Debug.LogWarning($"[DefaultSceneLoader] Scene '{path}' is not in the AssetDatabase; not opening it.");
+            return;
+        }
+
+        EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
     }
 }
